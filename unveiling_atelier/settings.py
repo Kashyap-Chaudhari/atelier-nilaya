@@ -305,6 +305,7 @@ WHATSAPP_API_VERSION = os.environ.get('WHATSAPP_API_VERSION', 'v21.0')
 
 AUTHENTICATION_BACKENDS = [
     'campaigns.auth_backends.EmailOrPhoneBackend',
+    'django.contrib.auth.backends.ModelBackend',
 ]
 
 PASSWORD_RESET_TIMEOUT = 3600  # 1 hour expiration for reset and verification links
