@@ -111,6 +111,10 @@ class Order(models.Model):
     otp_code = models.CharField(max_length=6, blank=True, default='')
     otp_verified = models.BooleanField(default=False)
 
+    # Notifications & Consent
+    opt_in_order_updates = models.BooleanField(default=True, help_text="Customer consent for order updates via Email & WhatsApp")
+    confirmation_sent_at = models.DateTimeField(null=True, blank=True, help_text="Timestamp when order confirmation was dispatched (idempotency guard)")
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

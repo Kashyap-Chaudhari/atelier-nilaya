@@ -268,34 +268,45 @@ MAX_VIDEO_UPLOAD_SIZE = 35 * 1024 * 1024  # 35MB
 MAX_IMAGE_UPLOAD_SIZE = 10 * 1024 * 1024  # 10MB
 
 
-# Django 6.1 Modern Mailers Configuration
-MAILERS = {
-    'default': {
-        'BACKEND': os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend' if DEBUG else 'django.core.mail.backends.smtp.EmailBackend'),
-        'HOST': os.environ.get('EMAIL_HOST', 'smtp.sendgrid.net'),
-        'PORT': int(os.environ.get('EMAIL_PORT', '587')),
-        'USE_TLS': os.environ.get('EMAIL_USE_TLS', 'True').lower() in ['true', '1', 'yes'],
-        'USERNAME': os.environ.get('EMAIL_HOST_USER', ''),
-        'PASSWORD': os.environ.get('EMAIL_HOST_PASSWORD', ''),
-    },
-}
+# Standard Django Email Configuration (SES / Brevo / SendGrid / Custom SMTP)
+EMAIL_BACKEND = os.environ.get(
+    'EMAIL_BACKEND',
+    'django.core.mail.backends.console.EmailBackend' if DEBUG else 'django.core.mail.backends.smtp.EmailBackend'
+)
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.sendgrid.net')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True').lower() in ['true', '1', 'yes']
+EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL', 'False').lower() in ['true', '1', 'yes']
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Atelier Nilaya <orders@ateliernilaya.com>')
+SERVER_EMAIL = os.environ.get('SERVER_EMAIL', DEFAULT_FROM_EMAIL)
+
+# Brand & Atelier Legal Details for Invoices & Statutory Email Footers
+ATELIER_BRAND_NAME = "Atelier Nilaya"
+ATELIER_TAGLINE = "Surat · Since 1954"
+ATELIER_GSTIN = os.environ.get('ATELIER_GSTIN', '24AAAAA0000A1Z5')
+ATELIER_BUSINESS_ADDRESS = os.environ.get('ATELIER_BUSINESS_ADDRESS', 'Mughalisara, Surat, Gujarat 395003, India')
+ATELIER_SUPPORT_WHATSAPP = os.environ.get('ATELIER_SUPPORT_WHATSAPP', '919825100000')
+ATELIER_SUPPORT_EMAIL = os.environ.get('ATELIER_SUPPORT_EMAIL', 'concierge@ateliernilaya.com')
+SITE_PUBLIC_URL = os.environ.get('SITE_PUBLIC_URL', 'https://nilaya-store.vercel.app').rstrip('/')
 
 # Razorpay Credentials (from environment variables, safe defaults for test mode)
-import os
 RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', 'rzp_test_NilayaDemoKey1954')
 RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', 'NilayaSecretKeyTestMode1954')
 RAZORPAY_WEBHOOK_SECRET = os.environ.get('RAZORPAY_WEBHOOK_SECRET', 'NilayaWebhookSecret1954')
 
-# Courier & Messaging Configuration
+# Courier & Meta WhatsApp Cloud API Configuration
 COURIER_API_KEY = os.environ.get('COURIER_API_KEY', '')
 WHATSAPP_API_TOKEN = os.environ.get('WHATSAPP_API_TOKEN', '')
 WHATSAPP_PHONE_NUMBER_ID = os.environ.get('WHATSAPP_PHONE_NUMBER_ID', '')
+WHATSAPP_BUSINESS_ACCOUNT_ID = os.environ.get('WHATSAPP_BUSINESS_ACCOUNT_ID', '')
+WHATSAPP_API_VERSION = os.environ.get('WHATSAPP_API_VERSION', 'v21.0')
 
 AUTHENTICATION_BACKENDS = [
     'campaigns.auth_backends.EmailOrPhoneBackend',
 ]
 
-DEFAULT_FROM_EMAIL = 'Atelier Nilaya <concierge@ateliernilaya.com>'
 PASSWORD_RESET_TIMEOUT = 3600  # 1 hour expiration for reset and verification links
 
 LOGIN_URL = '/login/'

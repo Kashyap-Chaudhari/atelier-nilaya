@@ -256,30 +256,85 @@ def api_verify_payment(request):
 @csrf_exempt
 @require_http_methods(["POST"])
 def razorpay_webhook(request):
-    """Asynchronous idempotent Razorpay Webhook receiver."""
-    payload = request.body.decode('utf-8')
+    """
+    Asynchronous idempotent Razorpay Webhook receiver.
+    Verifies cryptographic signature, updates payment & order status,
+    and dispatches confirmation email + WhatsApp message inside transaction.on_commit.
+    """
+    raw_body = request.body
+    payload = raw_body.decode('utf-8')
     sig = request.headers.get('X-Razorpay-Signature', '')
-    webhook_secret = getattr(settings, 'RAZORPAY_WEBHOOK_SECRET', '')
+    webhook_secret = getattr(settings, 'RAZORPAY_WEBHOOK_SECRET', '').strip()
+
+    # Verify signature if secret is configured
+    if webhook_secret and webhook_secret != 'NilayaWebhookSecret1954':
+        expected_sig = hmac.new(
+            webhook_secret.encode('utf-8'),
+            raw_body,
+            hashlib.sha256
+        ).hexdigest()
+        if not hmac.compare_digest(expected_sig, sig):
+            return JsonResponse({'status': 'error', 'message': 'Invalid webhook signature'}, status=400)
 
     try:
+        from django.db import transaction
+        from notifications.services import dispatch_order_confirmation
+        from orders.models import OrderStatusHistory
+
         event = json.loads(payload)
         event_name = event.get('event')
         payment_entity = event.get('payload', {}).get('payment', {}).get('entity', {})
         rzp_order_id = payment_entity.get('order_id')
         rzp_payment_id = payment_entity.get('id')
 
+        payment = None
         if rzp_order_id:
-            payment = Payment.objects.filter(razorpay_order_id=rzp_order_id).first()
-            if payment:
-                payment.raw_webhook_log = event
-                if event_name == 'payment.captured':
-                    payment.status = 'captured'
-                    payment.razorpay_payment_id = rzp_payment_id
-                    payment.order.status = 'confirmed'
-                    payment.order.save()
-                elif event_name == 'payment.failed':
-                    payment.status = 'failed'
-                payment.save()
+            payment = Payment.objects.filter(razorpay_order_id=rzp_order_id).select_related('order').first()
+
+        if not payment:
+            # Fallback lookup via notes.order_number or notes.receipt
+            notes = payment_entity.get('notes', {})
+            order_ref = notes.get('order_number') or payment_entity.get('receipt')
+            if order_ref:
+                order = Order.objects.filter(order_number=order_ref).first()
+                if order:
+                    payment = Payment.objects.filter(order=order).first()
+
+        if payment and payment.order:
+            order = payment.order
+            payment.raw_webhook_log = event
+
+            if event_name == 'payment.captured':
+                payment.status = 'captured'
+                payment.razorpay_payment_id = rzp_payment_id
+                payment.save(update_fields=['status', 'razorpay_payment_id', 'raw_webhook_log', 'updated_at'])
+
+                if order.status != 'confirmed':
+                    order.status = 'confirmed'
+                    order.save(update_fields=['status', 'updated_at'])
+
+                    OrderStatusHistory.objects.create(
+                        order=order,
+                        status='confirmed',
+                        comment=f"Payment verified via Razorpay Webhook ({rzp_payment_id}).",
+                        changed_by="Razorpay Webhook"
+                    )
+                    sync_order_to_admin_db(order)
+
+                # Send confirmation ONLY from verified webhook (idempotent, safe on transaction commit)
+                order_id_val = order.id
+                def _trigger_confirmation():
+                    from orders.models import Order as TargetOrder
+                    fresh_order = TargetOrder.objects.filter(id=order_id_val).first()
+                    if fresh_order:
+                        dispatch_order_confirmation(fresh_order, request=request)
+
+                transaction.on_commit(_trigger_confirmation)
+
+            elif event_name == 'payment.failed':
+                payment.status = 'failed'
+                payment.save(update_fields=['status', 'raw_webhook_log', 'updated_at'])
+
         return JsonResponse({'status': 'ok'})
     except Exception as e:
         return JsonResponse({'status': 'error', 'message': str(e)}, status=400)

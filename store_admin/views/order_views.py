@@ -87,6 +87,7 @@ def order_detail_view(request, order_number):
     order = get_object_or_404(Order, order_number=order_number)
     items = order.items.all().select_related('product')
     history = order.status_history.all().order_by('-created_at')
+    notifications = order.notifications.all().order_by('-created_at')
 
     status_options = [
         ('new', 'New Order (Received)'),
@@ -102,6 +103,7 @@ def order_detail_view(request, order_number):
         'order': order,
         'items': items,
         'history': history,
+        'notifications': notifications,
         'status_options': status_options,
         'active_nav': 'orders',
     }

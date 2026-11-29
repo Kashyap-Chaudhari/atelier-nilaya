@@ -108,6 +108,7 @@ def create_order_from_cart(cart, customer_data, coupon=None, is_advance=False, u
             is_gift=bool(customer_data.get('is_gift')),
             gift_message=customer_data.get('gift_message', ''),
             hide_price_on_invoice=bool(customer_data.get('hide_price_on_invoice')),
+            opt_in_order_updates=bool(customer_data.get('opt_in_order_updates', True)),
             otp_verified=True
         )
 
@@ -138,13 +139,6 @@ def create_order_from_cart(cart, customer_data, coupon=None, is_advance=False, u
         )
 
         sync_order_to_admin_db(order)
-
-        try:
-            from notifications.emails import send_order_confirmation_email
-            send_order_confirmation_email(order)
-        except Exception as e:
-            print(f"Notice: Order confirmation email could not be dispatched: {e}")
-
         return order
 
 
@@ -715,14 +709,14 @@ def order_invoice_pdf_view(request, order_number):
 @csrf_exempt
 @require_http_methods(["POST"])
 def api_resend_order_email(request, order_number):
-    """Allows a customer or concierge to resend their order confirmation email."""
+    """Allows an administrator or concierge to resend order confirmation (Email + WhatsApp)."""
     order = get_object_or_404(Order, order_number=order_number)
     try:
-        from notifications.emails import send_order_confirmation_email
-        success = send_order_confirmation_email(order, request)
+        from notifications.services import dispatch_order_confirmation
+        results = dispatch_order_confirmation(order, request=request, force=True)
         return JsonResponse({
             'success': True,
-            'message': f"Order confirmation receipt successfully sent to {order.customer_email}."
+            'message': f"Confirmation dispatched: Email={results.get('email')}, WhatsApp={results.get('whatsapp')} to {order.customer_email} / {order.customer_phone}."
         })
     except Exception as e:
         return JsonResponse({'success': False, 'message': str(e)}, status=500)

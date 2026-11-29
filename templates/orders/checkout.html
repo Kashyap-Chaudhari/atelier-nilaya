@@ -1705,6 +1705,19 @@
                 </div>
               </div>
 
+              <!-- Customer Consent for WhatsApp & Email Milestone Updates -->
+              <div class="form-group" style="margin: 20px 0 16px; background: #FAF7F2; border: 1px solid rgba(104,45,60,0.15); border-radius: 6px; padding: 12px 14px;">
+                <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; user-select: none; font-size: 0.84rem; line-height: 1.45; color: #2b1a1f;">
+                  <input type="checkbox" id="del-consent-updates" name="opt_in_order_updates" checked style="accent-color: #682D3C; width: 18px; height: 18px; margin-top: 2px; cursor: pointer;">
+                  <span>
+                    <strong>Receive instant order updates &amp; live tracking via WhatsApp &amp; Email</strong>
+                    <span style="display: block; font-size: 0.76rem; color: #705953; margin-top: 3px;">
+                      We will transmit your BIS hallmark registry record, tax invoice PDF, and armored courier tracking directly to your WhatsApp and email.
+                    </span>
+                  </span>
+                </label>
+              </div>
+
               <button type="submit" class="btn-chk-primary" id="btn-submit-delivery">
                 <span>Continue to payment</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -2732,6 +2745,7 @@
       customerData.address = address;
       customerData.city = city;
       customerData.pincode = pincode;
+      customerData.opt_in_order_updates = document.getElementById('del-consent-updates') ? document.getElementById('del-consent-updates').checked : true;
 
       // Update preview in Step 3
       const previewEl = document.getElementById('preview-delivery-summary');
@@ -2811,7 +2825,8 @@
           city: customerData.city,
           state: 'India',
           pincode: customerData.pincode,
-          delivery_type: selectedShipping
+          delivery_type: selectedShipping,
+          opt_in_order_updates: customerData.opt_in_order_updates !== false
         }
       };
 

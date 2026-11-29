@@ -37,16 +37,14 @@ html.has-curtains .curtains-cover {
   overflow: hidden;
   will-change: transform;
   /* Deep plum velvet with wine center glow and vertical drapery folds */
-  background: 
+  background:
     radial-gradient(ellipse at 50% 50%, rgba(59, 22, 48, 0.75) 0%, rgba(37, 16, 31, 0.95) 70%, #25101f 100%),
-    repeating-linear-gradient(
-      90deg,
+    repeating-linear-gradient(90deg,
       rgba(255, 255, 255, 0.015) 0px,
       rgba(255, 255, 255, 0.035) 18px,
       rgba(0, 0, 0, 0.20) 36px,
       rgba(0, 0, 0, 0.38) 54px,
-      rgba(255, 255, 255, 0.015) 72px
-    ),
+      rgba(255, 255, 255, 0.015) 72px),
     #25101f;
   z-index: 1;
 }
@@ -77,13 +75,23 @@ html.has-curtains .curtains-cover {
 }
 
 @keyframes curtainsSlideLeft {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 @keyframes curtainsSlideRight {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(100%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 /* Center Emblem & Typography Stage */
@@ -113,6 +121,7 @@ html.has-curtains .curtains-cover {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
+
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.96);
@@ -139,19 +148,29 @@ html.has-curtains .curtains-cover {
 
 /* 0.1s: Draw outline over 0.8s | 0.9s: Gem fills with soft gold shimmer */
 .curtains-cover.is-animating .curtains-gem path {
-  animation: 
+  animation:
     curtainsGemDraw 0.8s ease-in-out 0.1s forwards,
     curtainsGemShimmer 0.4s ease-out 0.9s forwards;
 }
 
 @keyframes curtainsGemDraw {
-  0% { stroke-dashoffset: 100; }
-  100% { stroke-dashoffset: 0; }
+  0% {
+    stroke-dashoffset: 100;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes curtainsGemShimmer {
-  0% { fill-opacity: 0; }
-  100% { fill-opacity: 0.28; }
+  0% {
+    fill-opacity: 0;
+  }
+
+  100% {
+    fill-opacity: 0.28;
+  }
 }
 
 /* 0.5s: Shop Name in Cormorant Garamond with letter spacing reveal & light sweep */
@@ -172,7 +191,7 @@ html.has-curtains .curtains-cover {
 }
 
 .curtains-cover.is-animating .curtains-title {
-  animation: 
+  animation:
     curtainsTitleReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards,
     curtainsLightSweep 0.85s ease-in-out 0.5s forwards;
 }
@@ -182,6 +201,7 @@ html.has-curtains .curtains-cover {
     opacity: 0;
     letter-spacing: 0.5em;
   }
+
   100% {
     opacity: 1;
     letter-spacing: 0.14em;
@@ -189,8 +209,13 @@ html.has-curtains .curtains-cover {
 }
 
 @keyframes curtainsLightSweep {
-  0% { background-position: 160% 0; }
-  100% { background-position: -60% 0; }
+  0% {
+    background-position: 160% 0;
+  }
+
+  100% {
+    background-position: -60% 0;
+  }
 }
 
 /* 0.9s: Short Tagline fades in below the name */
@@ -214,6 +239,7 @@ html.has-curtains .curtains-cover {
     opacity: 0;
     transform: translateY(6px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -253,6 +279,7 @@ html.has-curtains .curtains-cover {
 
 /* Prefers Reduced Motion: Static cover under 1 second, then removed */
 @media (prefers-reduced-motion: reduce) {
+
   .curtains-cover.is-animating .curtains-panel-left,
   .curtains-cover.is-animating .curtains-panel-right,
   .curtains-cover.is-animating .curtains-center,
@@ -273,15 +300,18 @@ html.has-curtains .curtains-cover {
   .curtains-center {
     padding: 0 16px;
   }
+
   .curtains-gem {
     width: 60px;
     height: 60px;
     margin-bottom: 16px;
   }
+
   .curtains-title {
     font-size: clamp(1.35rem, 6.2vw, 1.85rem);
     white-space: nowrap;
   }
+
   .curtains-skip-btn {
     top: 16px;
     right: 16px;
@@ -345,8 +375,8 @@ html.has-curtains .curtains-cover {
   position: relative;
   overflow: hidden;
   border-radius: 4px;
-  box-shadow: 
-    0 16px 40px rgba(37, 16, 31, 0.16), 
+  box-shadow:
+    0 16px 40px rgba(37, 16, 31, 0.16),
     0 4px 12px rgba(37, 16, 31, 0.08);
   border: 1px solid rgba(120, 95, 60, 0.35);
   background-color: #efe4cc;
@@ -496,10 +526,21 @@ html.has-curtains .curtains-cover {
   background-color: #c5a059;
 }
 
-.sketchbook-metal-dot.metal-dot-yellow_gold { background-color: #c5a059; }
-.sketchbook-metal-dot.metal-dot-rose_gold { background-color: #d48375; }
-.sketchbook-metal-dot.metal-dot-platinum { background-color: #8c9298; }
-.sketchbook-metal-dot.metal-dot-silver { background-color: #c0c0c0; }
+.sketchbook-metal-dot.metal-dot-yellow_gold {
+  background-color: #c5a059;
+}
+
+.sketchbook-metal-dot.metal-dot-rose_gold {
+  background-color: #d48375;
+}
+
+.sketchbook-metal-dot.metal-dot-platinum {
+  background-color: #8c9298;
+}
+
+.sketchbook-metal-dot.metal-dot-silver {
+  background-color: #c0c0c0;
+}
 
 .sketchbook-metal-dot.is-active {
   box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #25101f;
@@ -643,6 +684,7 @@ html.has-curtains .curtains-cover {
     width: 100%;
     gap: 12px;
   }
+
   .sketchbook-btn {
     width: 100%;
     text-align: center;
@@ -691,11 +733,11 @@ html.has-curtains .curtains-cover {
   background-repeat: no-repeat;
   z-index: 1;
   /* Mask to transparent on left edge and at top and bottom edges */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 25%, black 50%),
-                      linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.3) 25%, black 50%),
+    linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 25%, black 50%),
-              linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.3) 25%, black 50%),
+    linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
   mask-composite: intersect;
 }
 
@@ -1148,51 +1190,65 @@ html.has-curtains .curtains-cover {
   .fe-band {
     min-height: 60vh;
   }
+
   .fe-band-container {
     flex-direction: column;
     text-align: center;
     gap: 36px;
   }
+
   .fe-band-text {
     max-width: 100%;
   }
+
   .fe-band-actions {
     justify-content: center;
   }
+
   .fe-hexagons {
     width: 210px;
     height: 242px;
   }
+
   .fe-hex-item--2,
   .fe-hex-item--3 {
     display: none;
   }
+
   .fe-hex-item--1 {
     position: relative;
     top: auto;
     left: auto;
   }
+
   .featured-editorial-grid {
     grid-template-columns: repeat(6, 1fr);
   }
+
   .editorial-tile--photo-full {
     grid-column: span 6;
   }
+
   .editorial-tile--product-group {
     grid-column: span 6;
   }
+
   .editorial-tile--taupe {
     grid-column: span 3;
   }
+
   .editorial-tile--cream {
     grid-column: span 3;
   }
+
   .editorial-tile--photo-4 {
     grid-column: span 6;
   }
+
   .editorial-tile--photo-large-7 {
     grid-column: span 6;
   }
+
   .editorial-tile--photo-5 {
     grid-column: span 6;
   }
@@ -1202,32 +1258,39 @@ html.has-curtains .curtains-cover {
   .featured-edit-section {
     padding: 60px 0;
   }
+
   .fe-band {
     min-height: 55vh;
     padding: 30px 0;
     margin-bottom: 32px;
   }
+
   .fe-band::after {
     /* Stronger scrim on mobile for AA contrast */
     background-color: rgba(37, 16, 31, 0.72);
   }
+
   .fe-hexagons {
     display: none;
   }
+
   .featured-editorial-grid {
     grid-template-columns: 1fr;
     gap: 12px;
   }
+
   /* On phones: 1 column, photos first, then text blocks */
   .editorial-tile--order-photo,
   .editorial-tile--order-prod {
     order: 1;
     grid-column: span 1;
   }
+
   .editorial-tile--order-text {
     order: 2;
     grid-column: span 1;
   }
+
   .editorial-tile--photo-full,
   .editorial-tile--photo-large-7,
   .editorial-tile--photo-4,
@@ -1238,6 +1301,7 @@ html.has-curtains .curtains-cover {
 
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+
   .fe-hex-item,
   .editorial-tile-img,
   .editorial-prod-img,
@@ -1496,10 +1560,11 @@ html.has-curtains .curtains-cover {
     scrollbar-width: thin;
     scrollbar-color: rgba(100, 45, 59, 0.25) transparent;
   }
-  
+
   .family-album-grid::-webkit-scrollbar {
     height: 4px;
   }
+
   .family-album-grid::-webkit-scrollbar-thumb {
     background-color: rgba(100, 45, 59, 0.2);
     border-radius: 4px;
@@ -1749,9 +1814,11 @@ html.has-curtains .curtains-cover {
     grid-template-columns: 1fr;
     gap: 32px;
   }
+
   .family-faq-intro {
     position: static;
   }
+
   .family-faq-answer {
     padding-left: 0;
   }
@@ -1766,6 +1833,7 @@ html.has-curtains .curtains-cover {
 
 /* Prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+
   .family-btn-solid-gold,
   .family-btn-outline,
   .family-btn-arrow,
@@ -1775,4 +1843,3 @@ html.has-curtains .curtains-cover {
     transform: none !important;
   }
 }
-
